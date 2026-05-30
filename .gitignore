@@ -1,0 +1,12 @@
+dist/
+logs/
+*.log
+*.tmp
+*.bak
+*.zip
+*.exe
+*.pdb
+*.user
+.vs/
+.idea/
+.vscode/

@@ -1,0 +1,29 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build GUI package
+        shell: pwsh
+        run: ./tools/gui/build-gui.ps1
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/CCSwitchPortDoctor-win-x64.zip
+            dist/ccswitch-port-doctor/CCSwitchPortDoctor.exe
+          generate_release_notes: true
